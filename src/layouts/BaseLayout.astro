@@ -14,6 +14,39 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, 'https://winsmux.dev').toString();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'winsmux',
+    operatingSystem: 'Windows',
+    applicationCategory: 'DeveloperApplication',
+    url: 'https://winsmux.dev/',
+    license: 'https://www.apache.org/licenses/LICENSE-2.0',
+    description,
+    author: { '@id': 'https://sora-bluesky.com/#person' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': 'https://sora-bluesky.com/#person',
+    name: 'そら',
+    alternateName: ['sora', '@sora_biz', 'Sora-bluesky'],
+    url: 'https://sora-bluesky.com/',
+    sameAs: [
+      'https://sora-bluesky.com/',
+      'https://profile.google.com/@sora_biz',
+      'https://x.com/sora_biz',
+      'https://www.youtube.com/@sora_biz',
+      'https://www.instagram.com/sora.bluesky.dev/',
+      'https://sorabiz.substack.com/',
+      'https://zenn.dev/sora_biz',
+      'https://github.com/Sora-bluesky',
+      'https://wiki.winsmux.dev/hermes/',
+    ],
+  },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -39,6 +72,7 @@ const canonical = new URL(Astro.url.pathname, 'https://winsmux.dev').toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, 'https://winsmux.dev').toString()} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="bg-ws-bg text-ws-fg antialiased min-h-screen">
     <slot />
